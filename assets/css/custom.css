@@ -1,0 +1,161 @@
+/* Additional custom styles */
+
+/* Smooth transitions */
+* {
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Card hover effects */
+.stCard {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Button animations */
+.stButton > button {
+    position: relative;
+    overflow: hidden;
+}
+
+.stButton > button:after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+
+.stButton > button:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(40, 40);
+        opacity: 0;
+    }
+}
+
+/* Table styling */
+.dataframe {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.dataframe thead {
+    background: linear-gradient(135deg, var(--primary), #7C3AED);
+    color: white;
+}
+
+/* Metric cards */
+[data-testid="stMetric"] {
+    background: white;
+    padding: 1rem;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Success/error/warning messages */
+.stAlert {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom scrollbar for sidebar */
+section[data-testid="stSidebar"] {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) transparent;
+}
+
+/* Loading spinner */
+.stSpinner > div {
+    border: 3px solid rgba(79, 70, 229, 0.2);
+    border-top: 3px solid var(--primary);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Tabs styling */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 8px 8px 0 0;
+    padding: 12px 24px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: var(--primary) !important;
+    color: white !important;
+}
+
+/* Number input styling */
+.stNumberInput > div > div {
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+}
+
+.stNumberInput > div > div:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Selectbox styling */
+.stSelectbox > div > div {
+    border-radius: 8px;
+}
+
+/* File uploader styling */
+.stFileUploader {
+    border: 2px dashed #d1d5db;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+}
+
+.stFileUploader:hover {
+    border-color: var(--primary);
+}
+
+/* Expander styling */
+.streamlit-expanderHeader {
+    background: var(--light);
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Radio button styling */
+.stRadio > div {
+    flex-direction: row;
+    gap: 20px;
+}
+
+.stRadio [role="radiogroup"] {
+    gap: 20px;
+}
